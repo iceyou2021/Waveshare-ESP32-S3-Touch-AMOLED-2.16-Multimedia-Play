@@ -34,6 +34,98 @@
       "size": 72442,
       "sha256": "920d1144b659df2c5d3f4488596d342d153baae95bd1408c85258f3f5930b263"
     },
+    "docs/device-verify/battery.png": {
+      "size": 12358,
+      "sha256": "80f6c14536b2f4f28f296d25ddc3a3d14ae7bea2d8485ece32aa2913b1092051"
+    },
+    "docs/device-verify/settings.png": {
+      "size": 89377,
+      "sha256": "3a69f43cd1705b57ac5370a452fdcab7965cf87696750424ba12bceecaa90e8b"
+    },
+    "docs/release_screenshots/00-clock-standby.png": {
+      "size": 7057,
+      "sha256": "3ef86dd76158e0727e2c7fa780de0923970a3f25266150c26ccf77f552f9f8db"
+    },
+    "docs/release_screenshots/01-home.png": {
+      "size": 99523,
+      "sha256": "59082798ea092164b760b246b662fcfdddfc5e6782c21728a7a0707ebcb19901"
+    },
+    "docs/release_screenshots/02-assistant.png": {
+      "size": 109613,
+      "sha256": "40fca1b2f07711aad0c13b9d2908c069c6575b7aa702337cf20b02d1d44bda00"
+    },
+    "docs/release_screenshots/03-tools-page1.png": {
+      "size": 95660,
+      "sha256": "5177c3d24ba9ff2d1d1f0c4b4e664e29569fe32a2397e9568c74ecf346efb808"
+    },
+    "docs/release_screenshots/04-tools-page2.png": {
+      "size": 105467,
+      "sha256": "9105ab603860301fe4aba77d973ee9fab0f07b8ff7c3f97bac2378b57d4e47ee"
+    },
+    "docs/release_screenshots/05-settings.png": {
+      "size": 89428,
+      "sha256": "12f7bbe06c8ae1b5172d683e2c52f903ea13d5e131d3335431c6e77e879d2a84"
+    },
+    "docs/release_screenshots/06-weather.png": {
+      "size": 16868,
+      "sha256": "7051e5b38beb0101be20e356bcbb103339f4eb9ed0741696a06d58bda8994fd1"
+    },
+    "docs/release_screenshots/07-decibel.png": {
+      "size": 8947,
+      "sha256": "265b88b8b4f69eed71f2496cbd914ba9d4fb8b741e10d12fd8b3a7435ec27437"
+    },
+    "docs/release_screenshots/08-reader.png": {
+      "size": 4647,
+      "sha256": "eb32985fe48c818f5ad6b689db15703cad2cab7fefc63b80b8c0f2e6f1cbe84f"
+    },
+    "docs/release_screenshots/09-game2048.png": {
+      "size": 9465,
+      "sha256": "1754d7f474a55aa97b5f611d3b188941f4ac69cd0b16a35833f339247298991b"
+    },
+    "docs/release_screenshots/10-files.png": {
+      "size": 9521,
+      "sha256": "6ad10793537215f3bf5bd722db763db43b0ea7b7eca293aaf035b953c90ffe41"
+    },
+    "docs/release_screenshots/11-recorder.png": {
+      "size": 7758,
+      "sha256": "75736f6c588727cb128cfac2950a8a23c3e5f7088c71cdce337fa9c763599678"
+    },
+    "docs/release_screenshots/12-battery.png": {
+      "size": 12179,
+      "sha256": "b1301830057a54ee7566480943101590f568d993cad92293e13693d1413db56c"
+    },
+    "docs/release_screenshots/13-transfer.png": {
+      "size": 15658,
+      "sha256": "157378a746ed84ba4abd994c97f5954532402c8f90d4f2f9d0cdb3d43e6c105c"
+    },
+    "docs/release_screenshots/14-particles.png": {
+      "size": 9959,
+      "sha256": "72df3f4a3ee34583780e62f6db174a23104fc7f143d2583627c5f1a25cce4998"
+    },
+    "docs/release_screenshots/15-scratch.png": {
+      "size": 8070,
+      "sha256": "c171a1a13df200aaf8a972f26c3388bdb391a187887c053922ece94e8184c578"
+    },
+    "docs/release_screenshots/16-music.png": {
+      "size": 30580,
+      "sha256": "75c915edb40ee73ffb5924a1879c5aeb48c9a1b9f2165d0714446f15bdb1f85f"
+    },
+    "docs/release_screenshots/17-charge.png": {
+      "size": 8444,
+      "sha256": "7c8df841acd94f4ab72c23added83aef1e15b67f8b385a9b94b4a8d531f0eb17"
+    },
+    "docs/release_screenshots/18-photo-playback.png": {
+      "size": 140345,
+      "sha256": "92cbb2b5a735b4784659b33df9daebabb044878c23672f127631a285259b070b"
+    },
+    "docs/release_screenshots/19-video-playback.png": {
+      "size": 71427,
+      "sha256": "6a40cfaeb22cf930c7bf2e53e5c639912ff23df043ac0f9c759613fd7e64f10f"
+    },
+    "docs/release_screenshots/_overview.png": {
+      "size": 508277,
+      "sha256": "1cdbc04936ef07b910804af973f0747ebb5d988e3a4cb41c41ca54d77acacffe"
+    },
     "docs/修改记录-2026-12-12.md": {
       "size": 6097,
       "sha256": "079000f003fb6240619e957a1c8b7a7278efca9aba78b12fef4758f0d7e559d2"
