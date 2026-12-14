@@ -21,5 +21,13 @@
       "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0",
       "size": 3072
     }
+  },
+  "full_flash_nvs_erased": {
+    "filename": "full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin",
+    "size": 16777216,
+    "sha256": "e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba",
+    "nvs_offset": "0x9000",
+    "nvs_size": "0x6000",
+    "nvs_erased_value": "0xFF"
   }
 }

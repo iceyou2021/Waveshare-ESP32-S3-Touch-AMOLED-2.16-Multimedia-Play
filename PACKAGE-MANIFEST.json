@@ -1,22 +1,22 @@
 {
   "version": "0.9.22",
-  "release": "0.9.22-public-source-firmware-no-device-backup",
+  "release": "0.9.22-public-source-firmware-nvs-erased-flash-image",
   "files": {
     ".gitignore": {
       "size": 112,
       "sha256": "7a32c66dbe5b27fe7429674eb934e6c5e39c544271e0fa5ad6f582c7c0e940e7"
     },
     "00-先看我-发布包说明.md": {
-      "size": 1941,
-      "sha256": "551512f475ff00ba7948019cf3415ad5a58b62bfb21bb0412a93537fa623dd9e"
+      "size": 1915,
+      "sha256": "3d2271425c562141e82d07ed3c7e3e8128cc69de33749ae720e84ea463949c62"
     },
     "CMakeLists.txt": {
       "size": 396,
       "sha256": "2d913ae678deab1325077d489cd8976a5b9f9d9cde8e64e09dd802619ea29cf5"
     },
     "README.md": {
-      "size": 8512,
-      "sha256": "36cd06bcc61e99b78aa86dcc9c16e94b6d9285eaf8de11af84ea65fc275704ca"
+      "size": 8590,
+      "sha256": "a4e58fe710898316e1e27bb5a1162fbade8ab837d993cdd7004af18ef892e7c7"
     },
     "RELEASE_NOTES.md": {
       "size": 2189,
@@ -129,6 +129,10 @@
     "docs/修改记录-2026-12-12.md": {
       "size": 6097,
       "sha256": "079000f003fb6240619e957a1c8b7a7278efca9aba78b12fef4758f0d7e559d2"
+    },
+    "docs/公开NVS清除镜像说明.md": {
+      "size": 1175,
+      "sha256": "fb5f89aaed1aa0e05a5a8fde0ae7f0a7088aee5d8e634a07a00eebb478da190a"
     },
     "docs/改动列表.md": {
       "size": 3404,
@@ -31150,9 +31154,13 @@
       "size": 762,
       "sha256": "0a46a33f27f8888408c5c672681c0f28b95e716d71a3b23b2076559db0e3d3da"
     },
+    "releases/0.9.22/full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin": {
+      "size": 16777216,
+      "sha256": "e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba"
+    },
     "releases/0.9.22/manifest.json": {
-      "size": 775,
-      "sha256": "42541b3506ff171cbab1d060c645bdb29498afabed4865a5bfb0b601011ef0db"
+      "size": 1041,
+      "sha256": "365b86ff2301fa0d9ffc4fb3251f5997037bfe600147bdd77084ad56d342b0f0"
     },
     "releases/0.9.22/ota_data_initial.bin": {
       "size": 8192,
@@ -31163,8 +31171,8 @@
       "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0"
     },
     "releases/0.9.22/说明.txt": {
-      "size": 826,
-      "sha256": "4910163c370172c7bda76c2e6c4c7ac18804c9382e2b3a6bdd3c53dd4dad02a9"
+      "size": 1083,
+      "sha256": "eaca2bea9ea7a8bd85be98def905b9edb660e743d7f77900971f17428fa656e8"
     },
     "sdkconfig.defaults": {
       "size": 1860,

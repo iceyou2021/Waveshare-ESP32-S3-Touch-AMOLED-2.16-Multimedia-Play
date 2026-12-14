@@ -10,3 +10,7 @@ AMOLED Media 0.9.22 · 当前交付固件
 需要 Python 3 与 esptool 5.6.0。
 
 本固件包含当前源码中的设置滚动优化、小智停止处理、电池功率读数修正、缩略图工具、录音/音乐分类、USB 读卡器页面等修改。开发板此前已在 COM6 烧录当前应用并通过 esptool 校验；本次整理不会再次烧录。实际网络语音停止、USB 主机挂载读写等未做功能性回归。
+
+公开版整片 Flash 镜像（NVS 已清除）：full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin
+SHA-256：e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba
+NVS: 0x9000–0xEFFF filled with 0xFF；恢复后请重新配置网络和设备。

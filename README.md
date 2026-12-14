@@ -123,9 +123,11 @@ c3b523e7a076011526b02773382431d5971992e83885a130465d346b21c470d2
 
 `视频转换器/` 内含免安装的 `AMOLED-Media-Converter.exe`（Windows 双击即用）以及完整源码（`video_conversion.py`、`video_converter_gui.py`、`build_video_converter.ps1`）。它把视频 / 图片批量转换成设备可播的 AVI（MJPEG + 16 kHz 单声道 PCM），默认 480×480 / 24 fps，支持文件与文件夹拖拽。用法与重建步骤见 [转换器说明](视频转换器/转换器说明.md)。
 
-## 完整 16 MB 闪存备份
+## 公开版 16 MB 整片镜像（NVS 已清除）
 
-开发板整片 Flash 备份已保存在维护者本地，本公开仓库不包含该镜像。备份的 NVS 中检测到非空 Wi-Fi 密码、MQTT 密码和 WebSocket token 字段，因此不适合公开发布。普通升级请使用 `releases/0.9.22/` 中的固件和烧录脚本。
+- [下载 16 MB 镜像](releases/0.9.22/full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin)（SHA-256：`e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba`）。
+- NVS 分区 `0x9000–0xEFFF` 已清除；刷入后需要重新配置 Wi-Fi、MQTT/小智绑定及系统设置。
+- 原始整片备份含设备凭据，仅保存在维护者本地，未上传。刷写镜像会覆盖目标设备全部 Flash，详情见 [镜像说明](docs/公开NVS清除镜像说明.md)。
 
 ## 注意事项
 
