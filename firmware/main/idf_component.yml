@@ -1,0 +1,10 @@
+dependencies:
+  idf: ">=6.0.1,<6.1"
+  waveshare/esp32_s3_touch_amoled_2_16: "2.0.1"
+  lvgl/lvgl: "9.3.0"
+  chmorgan/esp-audio-player: "2.0.0"
+  espressif/esp_audio_codec: "2.6.2"
+  espressif/esp_websocket_client: "1.7.0"
+  espressif/cjson: "1.7.19~2"
+  espressif/mqtt: "1.0.0"
+  espressif/esp_tinyusb: "~3.0.0"

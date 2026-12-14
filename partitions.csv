@@ -1,0 +1,7 @@
+# Name, Type, SubType, Offset, Size, Flags
+# Single application slot: the board is flashed over USB, and the old ota_1 +
+# assets reservations left 3% free in a 6 MB slot while 9.9 MB went unused.
+nvs, data, nvs, 0x9000, 0x6000,
+otadata, data, ota, 0xf000, 0x2000,
+phy_init, data, phy, 0x11000, 0x1000,
+ota_0, app, ota_0, 0x20000, 0xfe0000,

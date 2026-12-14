@@ -1,0 +1,25 @@
+{
+  "version": "0.9.22",
+  "board": "Waveshare ESP32-S3-Touch-AMOLED-2.16",
+  "flash_size": "16MB",
+  "app_offset": "0x20000",
+  "built_from": "build/verify (ESP-IDF 6.0.2)",
+  "firmware": {
+    "amoled_media.bin": {
+      "sha256": "c3b523e7a076011526b02773382431d5971992e83885a130465d346b21c470d2",
+      "size": 13053840
+    },
+    "ota_data_initial.bin": {
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "size": 8192
+    },
+    "bootloader.bin": {
+      "sha256": "02e652d3947720f57563223a6d53ded329a286e80c058b91522b9a6c9f88fad5",
+      "size": 22528
+    },
+    "partition-table.bin": {
+      "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0",
+      "size": 3072
+    }
+  }
+}

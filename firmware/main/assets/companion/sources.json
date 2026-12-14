@@ -1,0 +1,74 @@
+[
+  {
+    "file": "neutral.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/neutral.png",
+    "bytes": 65607,
+    "sha256": "98289057aa14e1004a448f353e1dd2da74b62f5d6f6e90743cf8dbf81a0cc882"
+  },
+  {
+    "file": "speaking.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/speaking.png",
+    "bytes": 67634,
+    "sha256": "0ffc37f408f8057d3cc200967c13feced9e77c732c248d1b9092254ee9afab3d"
+  },
+  {
+    "file": "happy.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/happy.png",
+    "bytes": 66400,
+    "sha256": "505a3430d319040e4f4e5ce72c42a8927fae2661818a7b0be8a14f2b50b01372"
+  },
+  {
+    "file": "sad.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/sad.png",
+    "bytes": 65204,
+    "sha256": "15cfc13be45ff92c62e7f923b2dc11796b9d64670f59294bb09b5525ef712dea"
+  },
+  {
+    "file": "thinking.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/thinking.png",
+    "bytes": 64380,
+    "sha256": "11dd95ab510688b91fd20ee7ae34ffd2eaccb927019cbc38427a428025641bde"
+  },
+  {
+    "file": "surprised.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/surprised.png",
+    "bytes": 68223,
+    "sha256": "d108313997eba29c04efe43a1bb6121d19744e833e49f14b0ede125a35a53464"
+  },
+  {
+    "file": "angry.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/angry.png",
+    "bytes": 64328,
+    "sha256": "278c99e61af68d81710949677c11c86e913955de6fba822ac84091cf68c75018"
+  },
+  {
+    "file": "blink.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/characters/blink.png",
+    "bytes": 63509,
+    "sha256": "d5d24e033d1414c86d195b9ceb6b38ce2e2b6c9216f74df803be96451fd24d37"
+  },
+  {
+    "file": "room-morning.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/rooms/morning.png",
+    "bytes": 126969,
+    "sha256": "67d1b64ac8f89cc6767774e22e5be8882475daf8bf82a54d9c42c71327d351bf"
+  },
+  {
+    "file": "room-day.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/rooms/day.png",
+    "bytes": 128502,
+    "sha256": "33412a5806b23f55073c095378463587186f5881b6d9d6bc1cf19a6b7c34f1cd"
+  },
+  {
+    "file": "room-evening.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/rooms/evening.png",
+    "bytes": 123150,
+    "sha256": "b61a74e9df572e97fd47136995b05f88da70cade3949d4a07b0770b54c78cd2f"
+  },
+  {
+    "file": "room-night.png",
+    "source": "https://raw.githubusercontent.com/SmartArduino/pxa-apps/main/xiaozhi/art/rooms/night.png",
+    "bytes": 112132,
+    "sha256": "0e45a97ba601a7335f8c305e4b3c1169282560a3d593149b642052e2fa626ea4"
+  }
+]

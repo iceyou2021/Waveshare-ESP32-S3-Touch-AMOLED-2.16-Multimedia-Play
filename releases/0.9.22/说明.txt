@@ -1,0 +1,12 @@
+AMOLED Media 0.9.22 · 当前交付固件
+==================================
+适用设备：微雪 ESP32-S3-Touch-AMOLED-2.16（ESP32-S3 / 16MB Flash / 8MB PSRAM）
+整理日期：2026-12-12
+
+四个镜像来自 build/verify（ESP-IDF 6.0.2）；完整 SHA-256 和字节数见 manifest.json。
+仅升级应用（默认 COM6）： .\flash.ps1
+指定串口： .\flash.ps1 -Port COMx
+首次烧录/换板： .\flash.ps1 -Port COMx -Full
+需要 Python 3 与 esptool 5.6.0。
+
+本固件包含当前源码中的设置滚动优化、小智停止处理、电池功率读数修正、缩略图工具、录音/音乐分类、USB 读卡器页面等修改。开发板此前已在 COM6 烧录当前应用并通过 esptool 校验；本次整理不会再次烧录。实际网络语音停止、USB 主机挂载读写等未做功能性回归。

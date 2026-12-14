@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AMOLED 文件管理</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--line:#e3e8f0;--text:#1b2537;--muted:#78859a;--accent:#2f7fe0;--danger:#d9534f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:40px}
+header{position:sticky;top:0;background:rgba(244,246,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 16px 10px}
+h1{margin:0;font-size:17px;font-weight:600}
+#path{margin-top:3px;font-size:12px;color:var(--muted);word-break:break-all}
+.bar{display:flex;gap:8px;padding:12px 16px 4px}
+button,.btn{flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;text-align:center;cursor:pointer}
+button:active,.btn:active{background:#e9eef7}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#list{padding:8px 16px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.row .icon{width:26px;text-align:center;font-size:17px}
+.row .body{flex:1;min-width:0}
+.row .name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meta{font-size:11px;color:var(--muted);margin-top:1px}
+.row .act{display:flex;gap:6px}
+.row .act button{flex:0 0 auto;padding:6px 9px;font-size:12px;border-radius:8px}
+.row .act .del{color:var(--danger);border-color:#f3c9c8}
+#status{padding:0 16px;font-size:13px;color:var(--muted);min-height:20px}
+#status.err{color:var(--danger)}
+.progress{height:5px;background:#e3e8f0;border-radius:3px;overflow:hidden;margin-top:8px;display:none}
+.progress.on{display:block}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .15s}
+#drop{position:fixed;inset:0;background:rgba(47,127,224,.12);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font-size:17px;color:var(--accent);pointer-events:none}
+#drop.on{display:flex}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SD 卡文件管理</h1>
+  <div id="path">/sdcard</div>
+</header>
+
+<div class="bar">
+  <button onclick="goUp()">↑ 上一级</button>
+  <label class="btn" for="picker">上传文件</label>
+  <input id="picker" type="file" multiple hidden>
+  <button onclick="newFolder()">新建文件夹</button>
+</div>
+
+<div id="status"></div>
+<div class="progress" id="prog"><div id="progbar"></div></div>
+<div id="list"><div class="empty">加载中…</div></div>
+<div id="drop">松手即可上传</div>
+
+<script>
+let path = '/sdcard';
+let busy = false;
+
+const el = id => document.getElementById(id);
+const fmt = n => n < 1024 ? n + ' B'
+  : n < 1048576 ? (n / 1024).toFixed(0) + ' KB'
+  : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB'
+  : (n / 1073741824).toFixed(2) + ' GB';
+const when = t => {
+  if (!t) return '';
+  const d = new Date(t * 1000), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+};
+const say = (msg, bad) => { el('status').textContent = msg || ''; el('status').className = bad ? 'err' : ''; };
+
+function join(dir, name) {
+  return dir.replace(/\/+$/, '') + '/' + name;
+}
+
+async function load() {
+  el('path').textContent = path;
+  try {
+    const r = await fetch('/api/list?path=' + encodeURIComponent(path));
+    if (!r.ok) throw new Error(await r.text() || ('HTTP ' + r.status));
+    const data = await r.json();
+    render(data.items || []);
+    say('');
+  } catch (e) {
+    el('list').innerHTML = '<div class="empty">读取失败</div>';
+    say('读取失败：' + e.message, true);
+  }
+}
+
+function render(items) {
+  items.sort((a, b) => (a.dir === b.dir ? a.name.localeCompare(b.name, 'zh') : (a.dir ? -1 : 1)));
+  if (!items.length) {
+    el('list').innerHTML = '<div class="empty">这个文件夹是空的</div>';
+    return;
+  }
+  const box = document.createDocumentFragment();
+  for (const it of items) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const icon = document.createElement('div');
+    icon.className = 'icon';
+    icon.textContent = it.dir ? '📁' : iconFor(it.name);
+    const body = document.createElement('div');
+    body.className = 'body';
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = it.name;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = it.dir ? '文件夹' : fmt(it.size) + ' · ' + when(it.mtime);
+    body.append(name, meta);
+    const act = document.createElement('div');
+    act.className = 'act';
+    if (it.dir) {
+      act.append(button('打开', () => { path = join(path, it.name); load(); }));
+    } else {
+      act.append(button('下载', () => { location.href = '/api/file?path=' + encodeURIComponent(join(path, it.name)); }));
+      const rename = button('改名', () => renameItem(it));
+      const del = button('删除', () => removeItem(it));
+      del.className = 'del';
+      act.append(rename, del);
+    }
+    row.append(icon, body, act);
+    box.append(row);
+  }
+  el('list').innerHTML = '';
+  el('list').append(box);
+}
+
+function iconFor(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (['jpg', 'jpeg', 'png', 'bmp', 'gif', 'webp'].includes(ext)) return '🖼️';
+  if (['mp3', 'wav', 'flac', 'aac', 'm4a'].includes(ext)) return '🎵';
+  if (['avi', 'mp4', 'mjpeg', 'mov'].includes(ext)) return '🎬';
+  if (['txt', 'lrc', 'md', 'csv', 'json'].includes(ext)) return '📄';
+  return '📦';
+}
+
+function button(label, fn) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = fn;
+  return b;
+}
+
+function goUp() {
+  if (path === '/sdcard' || path === '/sdcard/') return;
+  const cut = path.replace(/\/+$/, '').lastIndexOf('/');
+  path = cut <= 0 ? '/sdcard' : path.slice(0, cut);
+  if (path.length < 7) path = '/sdcard';
+  load();
+}
+
+async function removeItem(it) {
+  if (!confirm('删除「' + it.name + '」？此操作不可恢复。')) return;
+  const full = join(path, it.name);
+  try {
+    const r = await fetch('/api/delete?path=' + encodeURIComponent(full), { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text() || ('HTTP ' + r.status));
+    say('已删除 ' + it.name);
+    load();
+  } catch (e) { say('删除失败：' + e.message, true); }
+}
+
+async function renameItem(it) {
+  const name = prompt('新的名字', it.name);
+  if (!name || name === it.name) return;
+  try {
+    const r = await fetch('/api/rename?path=' + encodeURIComponent(join(path, it.name))
+      + '&name=' + encodeURIComponent(name), { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text() || ('HTTP ' + r.status));
+    load();
+  } catch (e) { say('改名失败：' + e.message, true); }
+}
+
+async function newFolder() {
+  const name = prompt('文件夹名字');
+  if (!name) return;
+  try {
+    const r = await fetch('/api/mkdir?path=' + encodeURIComponent(path)
+      + '&name=' + encodeURIComponent(name), { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text() || ('HTTP ' + r.status));
+    load();
+  } catch (e) { say('新建失败：' + e.message, true); }
+}
+
+// One at a time: the card is a single writer and parallel uploads only make the
+// progress bar lie.
+async function uploadFiles(files) {
+  if (busy || !files || !files.length) return;
+  busy = true;
+  el('prog').classList.add('on');
+  let done = 0;
+  for (const file of files) {
+    el('progbar').style.width = '0%';
+    say('上传 ' + file.name + '（' + (done + 1) + '/' + files.length + '）');
+    try {
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/upload?path=' + encodeURIComponent(path)
+          + '&name=' + encodeURIComponent(file.name));
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable) el('progbar').style.width = (e.loaded / e.total * 100).toFixed(0) + '%';
+        };
+        xhr.onload = () => (xhr.status >= 200 && xhr.status < 300) ? resolve()
+          : reject(new Error(xhr.responseText || ('HTTP ' + xhr.status)));
+        xhr.onerror = () => reject(new Error('连接中断'));
+        xhr.send(file);
+      });
+      done++;
+    } catch (e) {
+      say('上传 ' + file.name + ' 失败：' + e.message, true);
+      busy = false;
+      el('prog').classList.remove('on');
+      load();
+      return;
+    }
+  }
+  busy = false;
+  el('prog').classList.remove('on');
+  say('已上传 ' + done + ' 个文件');
+  load();
+}
+
+el('picker').addEventListener('change', e => { uploadFiles(e.target.files); e.target.value = ''; });
+
+// Drag and drop for a desktop browser on the same hotspot; the phone path is the
+// picker above.
+let dragDepth = 0;
+addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; el('drop').classList.add('on'); });
+addEventListener('dragleave', e => { e.preventDefault(); if (--dragDepth <= 0) { dragDepth = 0; el('drop').classList.remove('on'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => {
+  e.preventDefault();
+  dragDepth = 0;
+  el('drop').classList.remove('on');
+  uploadFiles(e.dataTransfer.files);
+});
+
+addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+load();
+</script>
+</body>
+</html>

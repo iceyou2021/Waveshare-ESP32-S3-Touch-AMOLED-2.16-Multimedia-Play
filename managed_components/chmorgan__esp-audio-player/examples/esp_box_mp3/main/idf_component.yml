@@ -1,0 +1,5 @@
+dependencies:
+  chmorgan/esp-audio-player:
+    version: '*'
+  espressif/esp-box: 3.1.0~2
+  idf: '>=5.0,<6.0'

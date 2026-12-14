@@ -1,0 +1,11 @@
+.pio/
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.old
+backups/
+logs/
+__pycache__/
+.venv/
+tools/*.log
+
