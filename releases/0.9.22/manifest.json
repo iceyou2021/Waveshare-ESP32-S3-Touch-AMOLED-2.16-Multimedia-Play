@@ -6,28 +6,31 @@
   "built_from": "build/verify (ESP-IDF 6.0.2)",
   "firmware": {
     "amoled_media.bin": {
-      "sha256": "c3b523e7a076011526b02773382431d5971992e83885a130465d346b21c470d2",
-      "size": 13053840
-    },
-    "ota_data_initial.bin": {
-      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
-      "size": 8192
+      "size": 13054224,
+      "sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
     },
     "bootloader.bin": {
-      "sha256": "02e652d3947720f57563223a6d53ded329a286e80c058b91522b9a6c9f88fad5",
-      "size": 22528
+      "size": 22528,
+      "sha256": "02e652d3947720f57563223a6d53ded329a286e80c058b91522b9a6c9f88fad5"
     },
     "partition-table.bin": {
-      "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0",
-      "size": 3072
+      "size": 3072,
+      "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0"
+    },
+    "ota_data_initial.bin": {
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     }
   },
   "full_flash_nvs_erased": {
     "filename": "full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin",
     "size": 16777216,
-    "sha256": "e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba",
+    "sha256": "5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d",
     "nvs_offset": "0x9000",
     "nvs_size": "0x6000",
-    "nvs_erased_value": "0xFF"
+    "nvs_erased_value": "0xFF",
+    "app_offset": "0x20000",
+    "app_size": 13054224,
+    "app_sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
   }
 }

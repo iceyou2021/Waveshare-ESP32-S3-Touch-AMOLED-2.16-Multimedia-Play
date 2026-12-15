@@ -1,16 +1,17 @@
 AMOLED Media 0.9.22 · 当前交付固件
 ==================================
 适用设备：微雪 ESP32-S3-Touch-AMOLED-2.16（ESP32-S3 / 16MB Flash / 8MB PSRAM）
-整理日期：2026-12-12
+固件更新：2026-12-15
+构建环境：ESP-IDF 6.0.2
 
-四个镜像来自 build/verify（ESP-IDF 6.0.2）；完整 SHA-256 和字节数见 manifest.json。
-仅升级应用（默认 COM6）： .\flash.ps1
-指定串口： .\flash.ps1 -Port COMx
-首次烧录/换板： .\flash.ps1 -Port COMx -Full
-需要 Python 3 与 esptool 5.6.0。
+只升级应用：.\flash.ps1 -Port COM6
+首次烧录/换板：.\flash.ps1 -Port COMx -Full
+当前应用固件 SHA-256：08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401
+镜像大小：13,054,224 字节
+完整镜像与校验值见 manifest.json。
 
-本固件包含当前源码中的设置滚动优化、小智停止处理、电池功率读数修正、缩略图工具、录音/音乐分类、USB 读卡器页面等修改。开发板此前已在 COM6 烧录当前应用并通过 esptool 校验；本次整理不会再次烧录。实际网络语音停止、USB 主机挂载读写等未做功能性回归。
+本次修正相册加载状态：移除“正在加载图片”提示；加载等待时保留滑动和返回；失败显示文件名，随后自动跳过。编译已通过，并已通过 COM6 写入应用分区、esptool 哈希校验后重启。未播放声音、未调整音量。
 
-公开版整片 Flash 镜像（NVS 已清除）：full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin
-SHA-256：e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba
-NVS: 0x9000–0xEFFF filled with 0xFF；恢复后请重新配置网络和设备。
+公开 NVS 清除版整片镜像：full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin
+SHA-256：5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d
+该镜像清除了 NVS；刷入后需要重新配网和绑定。原始带凭据整片备份仅保存在本地。

@@ -8,15 +8,15 @@
     },
     "00-先看我-发布包说明.md": {
       "size": 1915,
-      "sha256": "3d2271425c562141e82d07ed3c7e3e8128cc69de33749ae720e84ea463949c62"
+      "sha256": "7852134fdf386706093f6b690ba547c748d9c6bbd174f778fccb20f729a7538a"
     },
     "CMakeLists.txt": {
       "size": 396,
       "sha256": "2d913ae678deab1325077d489cd8976a5b9f9d9cde8e64e09dd802619ea29cf5"
     },
     "README.md": {
-      "size": 8590,
-      "sha256": "a4e58fe710898316e1e27bb5a1162fbade8ab837d993cdd7004af18ef892e7c7"
+      "size": 8657,
+      "sha256": "f15d021c7cc45c462ee1ba538d39150cd2acebf22a31f1e5c5dc2123d2219c31"
     },
     "RELEASE_NOTES.md": {
       "size": 2189,
@@ -31,8 +31,8 @@
       "sha256": "464c8f0761624ed4535e17fca174a7fd1df46a9aeb8fbf5a73613d590a6c2dfc"
     },
     "docs/CHANGELOG.md": {
-      "size": 72442,
-      "sha256": "920d1144b659df2c5d3f4488596d342d153baae95bd1408c85258f3f5930b263"
+      "size": 72439,
+      "sha256": "3266e2100b2464b8fbaea22b944a6eac6860cb3ad1aef04665b6bee1480761e9"
     },
     "docs/device-verify/battery.png": {
       "size": 12358,
@@ -131,12 +131,12 @@
       "sha256": "079000f003fb6240619e957a1c8b7a7278efca9aba78b12fef4758f0d7e559d2"
     },
     "docs/公开NVS清除镜像说明.md": {
-      "size": 1175,
-      "sha256": "fb5f89aaed1aa0e05a5a8fde0ae7f0a7088aee5d8e634a07a00eebb478da190a"
+      "size": 1743,
+      "sha256": "1296161439852393744dc9b3b767b5d43825094f2668d9601cc3c2c651a84291"
     },
     "docs/改动列表.md": {
-      "size": 3404,
-      "sha256": "9adb5d81a632533f5aafe63e1d773784c14d5abc575f9ad785a4199f3f131e38"
+      "size": 3619,
+      "sha256": "56ee5dc6984e53c69a74199e7d76938d31f0257a4bf3f74c2a8b6d166005c3fd"
     },
     "docs/音乐与录音分离.md": {
       "size": 1999,
@@ -467,8 +467,8 @@
       "sha256": "5494b13f385f3df25e9c8d238e4a036e5cb3097e044e2db531f1e94b2fb8e601"
     },
     "firmware/main/media_ui.c": {
-      "size": 246449,
-      "sha256": "4898df4da7152f76a9145487f5df6288f6f06e8e713eb08824081a244e9051c5"
+      "size": 249179,
+      "sha256": "78531d3778de95f8e9c1ace185729594442b6a7e21075815fb68aca0a5135d98"
     },
     "firmware/main/media_ui.h": {
       "size": 2672,
@@ -31143,8 +31143,8 @@
       "sha256": "1a870324a42abc23b837517f230097e65b66bccdaa47b98660af6020b1b7f4fb"
     },
     "releases/0.9.22/amoled_media.bin": {
-      "size": 13053840,
-      "sha256": "c3b523e7a076011526b02773382431d5971992e83885a130465d346b21c470d2"
+      "size": 13054224,
+      "sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
     },
     "releases/0.9.22/bootloader.bin": {
       "size": 22528,
@@ -31156,11 +31156,11 @@
     },
     "releases/0.9.22/full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin": {
       "size": 16777216,
-      "sha256": "e525fbaa16ca564d8626726cb82970faf5a0794c0771d0498016ccec2f1f6aba"
+      "sha256": "5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d"
     },
     "releases/0.9.22/manifest.json": {
-      "size": 1041,
-      "sha256": "365b86ff2301fa0d9ffc4fb3251f5997037bfe600147bdd77084ad56d342b0f0"
+      "size": 1182,
+      "sha256": "97c9b1cdb26d841ab555a7606a2f083186d6761c7d5309cfd26c84a911575bc6"
     },
     "releases/0.9.22/ota_data_initial.bin": {
       "size": 8192,
@@ -31171,8 +31171,8 @@
       "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0"
     },
     "releases/0.9.22/说明.txt": {
-      "size": 1083,
-      "sha256": "eaca2bea9ea7a8bd85be98def905b9edb660e743d7f77900971f17428fa656e8"
+      "size": 1041,
+      "sha256": "2c41e39653782a6e272e8e0c446881ce0daec554604360c86345d65140069532"
     },
     "sdkconfig.defaults": {
       "size": 1860,
@@ -31371,8 +31371,8 @@
       "sha256": "1e45f643dcb38cc6635d84734af671fdab22f7890b4d724a45e0019c13ed3d96"
     },
     "改动列表.md": {
-      "size": 3406,
-      "sha256": "81940edf249b64c663e1e397104eccb8ebd721f927da0bccc278b77481960400"
+      "size": 3590,
+      "sha256": "aee46d9a1d40f953bd2e746926bf638fd6568341a61f444febaf97bcf4a2681f"
     },
     "视频转换器/AMOLED-Media-Converter.exe": {
       "size": 56370265,
