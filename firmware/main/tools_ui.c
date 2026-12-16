@@ -19,6 +19,8 @@
 #include "freertos/task.h"
 #include "lvgl.h"
 #include "media_settings.h"
+#include "weather_places.h"
+LV_FONT_DECLARE(ui_font_places);
 #include "nvs.h"
 #include "ui_fonts.h"
 #include "ui_input.h"
@@ -53,8 +55,9 @@ static lv_obj_t *forecast_high[FORECAST_DAYS], *forecast_low[FORECAST_DAYS];
 static lv_obj_t *forecast_desc[FORECAST_DAYS];
 static atomic_int weather_state;         // 0 idle, 1 running, 2 done, 3 failed
 static const weather_city_t *weather_request_city;
+static weather_city_t weather_snapshot;
+static char weather_snapshot_code[10];
 static unsigned weather_request_city_index;
-static bool wifi_release_pending;         // radio is released after the fetch ends
 static char weather_error[64];
 static int weather_temp_c, weather_high_c, weather_low_c, weather_humidity_pct, weather_code;
 static int forecast_high_c[FORECAST_DAYS], forecast_low_c[FORECAST_DAYS];
@@ -74,12 +77,13 @@ static bool weather_cached_view;               // page is showing the stored sna
 #define WEATHER_CACHE_MAGIC 0x57544852u  // 'WTHR'
 // 2: conditions are stored as words, so the mirror's "雷阵雨" survives the cache
 // instead of being flattened into a number the old code table cannot describe.
-#define WEATHER_CACHE_VERSION 2
+#define WEATHER_CACHE_VERSION 4
 
 typedef struct {
     uint32_t magic;
     uint16_t version;
     int16_t city;
+    int32_t latitude_e5, longitude_e5;
     int32_t count;
     int32_t temp, code, humidity, high, low;
     int32_t high_c[FORECAST_DAYS], low_c[FORECAST_DAYS], code_d[FORECAST_DAYS];
@@ -131,11 +135,6 @@ static void close_page(void)
     if (meter_open && mic) esp_codec_dev_close(mic);
     meter_open = false;
     lv_obj_delete(leaving);
-    if (tool == TOOL_WEATHER) {
-        // Never pull the radio out from under a request that is still on the wire.
-        if (fetching) wifi_release_pending = true;
-        else assistant_wifi_close();
-    }
     tool = 0;
     if (!closing_quietly) ui_transition_in(lv_screen_active());
 }
@@ -353,8 +352,14 @@ static const weather_cache_t *weather_cache_current(void)
         if (!weather_cache_load(&latest_weather)) latest_weather.magic = 0;
         weather_cache_loaded = true;
     }
-    return latest_weather.magic == WEATHER_CACHE_MAGIC &&
-           latest_weather.city == media_settings_city_index() ? &latest_weather : NULL;
+    if (latest_weather.magic != WEATHER_CACHE_MAGIC || latest_weather.city != weather_place_id())
+        return NULL;
+    if (weather_place_id() == WEATHER_PLACE_CUSTOM) {
+        const weather_city_t *place = weather_place_current();
+        if (latest_weather.latitude_e5 != lroundf(place->latitude * 100000) ||
+            latest_weather.longitude_e5 != lroundf(place->longitude * 100000)) return NULL;
+    }
+    return &latest_weather;
 }
 
 static void weather_cache_save(void)
@@ -363,6 +368,10 @@ static void weather_cache_save(void)
     data.magic = WEATHER_CACHE_MAGIC;
     data.version = WEATHER_CACHE_VERSION;
     data.city = (int16_t)weather_request_city_index;
+    if (weather_request_city_index == WEATHER_PLACE_CUSTOM) {
+        data.latitude_e5 = lroundf(weather_request_city->latitude * 100000);
+        data.longitude_e5 = lroundf(weather_request_city->longitude * 100000);
+    }
     data.count = forecast_count;
     data.temp = weather_temp_c;
     data.code = weather_code;
@@ -456,9 +465,13 @@ static void format_day(const char *date, int index, char *day_text, char *date_t
 static bool weather_request_openmeteo(char *body, size_t capacity, char *error, size_t error_size)
 {
     const weather_city_t *city = weather_request_city;
+    if (city->code[0] && city->latitude == 0 && city->longitude == 0) {
+        snprintf(error, error_size, "区县天气服务暂不可用");
+        return false;
+    }
     char url[384];
     snprintf(url, sizeof(url),
-             "https://api.open-meteo.com/v1/forecast?latitude=%.2f&longitude=%.2f"
+             "https://api.open-meteo.com/v1/forecast?latitude=%.5f&longitude=%.5f"
              "&current=temperature_2m,relative_humidity_2m,weather_code"
              "&daily=weather_code,temperature_2m_max,temperature_2m_min"
              "&forecast_days=%d&timezone=Asia%%2FShanghai",
@@ -825,8 +838,12 @@ static void weather_task(void *argument)
 static void weather_start(void)
 {
     if (weather_state == 1) return;
-    weather_request_city = media_settings_city();
-    weather_request_city_index = media_settings_city_index();
+    const weather_city_t *place = weather_place_current();
+    weather_snapshot = *place;
+    snprintf(weather_snapshot_code, sizeof(weather_snapshot_code), "%s", place->code);
+    weather_snapshot.code = weather_snapshot_code;
+    weather_request_city = &weather_snapshot;
+    weather_request_city_index = weather_place_id();
     weather_state = 1;
     weather_ready = false;
     weather_cached_view = false;
@@ -866,7 +883,7 @@ static void open_weather(void)
     lv_obj_set_style_border_color(card, lv_color_hex(LINE), 0);
     lv_obj_remove_flag(card, LV_OBJ_FLAG_SCROLLABLE);
 
-    label_at(card, media_settings_city()->name, 20, 10, &ui_font_20, MUTED);
+    label_at(card, weather_place_current()->name, 20, 10, &ui_font_places, MUTED);
     weather_temp = label_at(card, "--", 20, 42, &ui_font_weather, ACCENT);
     weather_desc = label_at(card, "等待更新", 154, 10, &ui_font_28, TEXT);
     weather_detail = label_at(card, "最高 --°  最低 --°  湿度 --%", 154, 53, &ui_font_20, MUTED);
@@ -900,7 +917,7 @@ static void open_weather(void)
         lv_obj_align(forecast_desc[i], LV_ALIGN_BOTTOM_MID, 0, -9);
     }
 
-    weather_status = label_at(page, "正在连接网络并获取天气…", 24, 388, &ui_font_16, MUTED);
+    weather_status = label_at(page, "正在连接网络并获取天气…", 24, 388, &ui_font_places, MUTED);
     lv_obj_set_width(weather_status, 300);
     lv_label_set_long_mode(weather_status, LV_LABEL_LONG_WRAP);
     label_at(page, "城市可在系统设置中更换", 24, 448, &ui_font_16, MUTED);
@@ -971,9 +988,9 @@ static void weather_apply(void)
         }
     }
     if (weather_cached_view)
-        lv_label_set_text_fmt(weather_status, "今日已更新 · %s", media_settings_city()->name);
+        lv_label_set_text_fmt(weather_status, "今日已更新 · %s", weather_place_current()->name);
     else
-        lv_label_set_text_fmt(weather_status, "更新于刚刚 · %s", media_settings_city()->name);
+        lv_label_set_text_fmt(weather_status, "更新于刚刚 · %s", weather_place_current()->name);
     weather_ready = true;
 }
 
@@ -1017,7 +1034,6 @@ void tools_ui_suspend(void)
 void tools_ui_open(int which)
 {
     if (page) close_page();
-    if (which == TOOL_WEATHER) wifi_release_pending = false;
     tool = which;
     if (which == TOOL_METER) open_meter();
     else open_weather();
@@ -1032,17 +1048,9 @@ void tools_ui_poll(void)
         weather_cache_save();
         weather_cache_boot = true;
     }
-    // The assistant page normally drives the Wi-Fi state machine. It returns
-    // early while closed, so the weather page has to poll it itself - otherwise
-    // the state never leaves CONNECTING and the fetch times out.
-    if (!assistant_ui_active()) assistant_wifi_poll();
     if (weather_cache_read_wanted && page && tool == TOOL_WEATHER && weather_state != 1) {
         weather_cache_read_wanted = false;
         weather_open_resolve();
-    }
-    if (wifi_release_pending && weather_state != 1) {
-        wifi_release_pending = false;
-        if (!assistant_ui_active()) assistant_wifi_close();
     }
     if (!page) return;
     if (tool == TOOL_METER) {

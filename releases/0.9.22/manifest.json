@@ -3,12 +3,8 @@
   "board": "Waveshare ESP32-S3-Touch-AMOLED-2.16",
   "flash_size": "16MB",
   "app_offset": "0x20000",
-  "built_from": "build/verify (ESP-IDF 6.0.2)",
+  "built_from": "ESP-IDF 6.0.2 build outputs",
   "firmware": {
-    "amoled_media.bin": {
-      "size": 13054224,
-      "sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
-    },
     "bootloader.bin": {
       "size": 22528,
       "sha256": "02e652d3947720f57563223a6d53ded329a286e80c058b91522b9a6c9f88fad5"
@@ -20,17 +16,21 @@
     "ota_data_initial.bin": {
       "size": 8192,
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    "amoled_media.bin": {
+      "size": 13343904,
+      "sha256": "184ca90d45d51b25321687d7ce0520424418b717c595168e3a0183d4ed54528f"
     }
   },
   "full_flash_nvs_erased": {
-    "filename": "full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin",
+    "filename": "full-flash-16MB-0.9.22-2026-12-16-nvs-erased.bin",
     "size": 16777216,
-    "sha256": "5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d",
+    "sha256": "9339a901a69c62088f80356d43172c298493b4d9efceafaec0740e863db796fa",
     "nvs_offset": "0x9000",
     "nvs_size": "0x6000",
     "nvs_erased_value": "0xFF",
     "app_offset": "0x20000",
-    "app_size": 13054224,
-    "app_sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
+    "app_size": 13343904,
+    "app_sha256": "184ca90d45d51b25321687d7ce0520424418b717c595168e3a0183d4ed54528f"
   }
 }

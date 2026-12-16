@@ -9,6 +9,9 @@
 #include "esp_timer.h"
 #include "media_ui.h"
 #include "media_settings.h"
+#include "weather_places.h"
+#include "weather_places_ui.h"
+LV_FONT_DECLARE(ui_font_places);
 #include "usb_storage_mode.h"
 #include "wallpaper.h"
 #include "ui_transition.h"
@@ -43,7 +46,7 @@ static lv_obj_t *status_banner;
 static lv_obj_t *media_counts[MEDIA_MUSIC + 1];
 static unsigned displayed_counts[MEDIA_MUSIC + 1];
 static int64_t status_until;
-static lv_obj_t *city_value, *city_dialog;
+static lv_obj_t *city_value;
 static bool panel_leaving;
 static home_action_cb_t action_callback;
 
@@ -84,10 +87,7 @@ static void destroy_panel(void)
 {
     // The home grid comes back as soon as no panel is covering it.
     if (home_layer) lv_obj_remove_flag(home_layer, LV_OBJ_FLAG_HIDDEN);
-    if (city_dialog) {
-        lv_obj_delete(city_dialog);
-        city_dialog = NULL;
-    }
+    weather_places_ui_close();
     if (panel) lv_obj_delete(panel);
     panel = NULL;
     city_value = NULL;
@@ -423,103 +423,16 @@ static void screen_timeout_changed(lv_event_t *event)
     show_screen_timeout(lv_event_get_user_data(event));
 }
 
-// City picker. The old row cycled one city per tap, which is unusable now that
-// the list covers most of the country, so tapping the tile opens a scrollable
-// list and jumps to the current choice.
-static void city_pick(lv_event_t *event)
+static void city_changed(void)
 {
-    int index = (intptr_t)lv_event_get_user_data(event);
-    media_settings_set_city_index(index);
-    if (city_value) lv_label_set_text(city_value, media_settings_city_name(index));
-    ESP_LOGI("home", "weather city -> %s", media_settings_city_name(index));
-    lv_obj_t *dialog = city_dialog;
-    city_dialog = NULL;
-    if (dialog) lv_obj_delete(dialog);
-}
-
-static void city_dialog_close(lv_event_t *event)
-{
-    lv_obj_t *dialog = city_dialog;
-    city_dialog = NULL;
-    if (dialog) lv_obj_delete(dialog);
+    const char *name = weather_place_current()->name;
+    if (city_value) lv_label_set_text(city_value, name);
+    ESP_LOGI("home", "weather location -> %s", name);
 }
 
 static void city_picker(lv_event_t *event)
 {
-    if (city_dialog) return;
-    city_dialog = lv_obj_create(lv_screen_active());
-    lv_obj_remove_style_all(city_dialog);
-    lv_obj_set_size(city_dialog, 480, 480);
-    lv_obj_set_style_bg_color(city_dialog, lv_color_hex(0x000000), 0);
-    lv_obj_set_style_bg_opa(city_dialog, LV_OPA_60, 0);
-    lv_obj_remove_flag(city_dialog, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_event_cb(city_dialog, city_dialog_close, LV_EVENT_CLICKED, NULL);
-
-    lv_obj_t *card = lv_obj_create(city_dialog);
-    lv_obj_remove_style_all(card);
-    lv_obj_set_pos(card, 48, 46);
-    lv_obj_set_size(card, 384, 388);
-    lv_obj_set_style_radius(card, 22, 0);
-    lv_obj_set_style_bg_color(card, lv_color_hex(0x141d29), 0);
-    lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_width(card, 1, 0);
-    lv_obj_set_style_border_color(card, lv_color_hex(0x33455a), 0);
-    lv_obj_remove_flag(card, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_flag(card, LV_OBJ_FLAG_CLICKABLE);
-
-    label_at(card, "选择天气城市", 24, 18, &ui_font_20, TEXT);
-    lv_obj_t *close = lv_button_create(card);
-    lv_obj_remove_style_all(close);
-    lv_obj_set_pos(close, 324, 14);
-    lv_obj_set_size(close, 36, 36);
-    lv_obj_set_style_radius(close, LV_RADIUS_CIRCLE, 0);
-    lv_obj_set_style_bg_color(close, lv_color_hex(0x25374d), 0);
-    lv_obj_set_style_bg_opa(close, LV_OPA_COVER, 0);
-    ui_input_attach(close);
-    lv_obj_add_event_cb(close, city_dialog_close, LV_EVENT_CLICKED, NULL);
-    lv_obj_t *icon = label_at(close, LV_SYMBOL_CLOSE, 0, 0, &ui_font_16, TEXT);
-    lv_obj_center(icon);
-
-    lv_obj_t *list = lv_obj_create(card);
-    lv_obj_remove_style_all(list);
-    lv_obj_set_pos(list, 24, 66);
-    lv_obj_set_size(list, 336, 296);
-    lv_obj_set_style_bg_opa(list, LV_OPA_TRANSP, 0);
-    lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_row(list, 6, 0);
-    lv_obj_set_style_pad_column(list, 0, 0);
-    lv_obj_set_scrollbar_mode(list, LV_SCROLLBAR_MODE_ACTIVE);
-    lv_obj_set_style_width(list, 5, LV_PART_SCROLLBAR);
-    lv_obj_set_style_bg_color(list, lv_color_hex(0x3d5168), LV_PART_SCROLLBAR);
-    lv_obj_set_style_bg_opa(list, LV_OPA_COVER, LV_PART_SCROLLBAR);
-
-    int current = media_settings_city_index();
-    int count = media_settings_city_count();
-    lv_obj_t *focused = NULL;
-    for (int i = 0; i < count; ++i) {
-        bool active = i == current;
-        lv_obj_t *row = lv_button_create(list);
-        lv_obj_remove_style_all(row);
-        lv_obj_set_size(row, 326, 44);
-        lv_obj_set_style_radius(row, 12, 0);
-        lv_obj_set_style_bg_color(row, lv_color_hex(active ? 0x2c4a63 : CARD), 0);
-        lv_obj_set_style_bg_opa(row, LV_OPA_COVER, 0);
-        lv_obj_set_style_border_width(row, active ? 1 : 0, 0);
-        lv_obj_set_style_border_color(row, lv_color_hex(0x63cbe2), 0);
-        lv_obj_set_style_bg_color(row, lv_color_hex(0x2f4a63), LV_STATE_PRESSED);
-        ui_input_attach(row);
-        lv_obj_add_event_cb(row, city_pick, LV_EVENT_CLICKED, (void *)(intptr_t)i);
-        lv_obj_t *name = lv_label_create(row);
-        lv_label_set_text(name, media_settings_city_name(i));
-        lv_obj_set_style_text_font(name, &ui_font_16, 0);
-        lv_obj_set_style_text_color(name, lv_color_hex(active ? 0xbfe9f6 : TEXT), 0);
-        lv_obj_center(name);
-        if (active) focused = row;
-    }
-    // Scroll to the current city so the list does not start at Beijing every
-    // time; the layout has to be resolved before the target row has a position.
-    lv_obj_update_layout(list);
-    if (focused) lv_obj_scroll_to_view(focused, LV_ANIM_OFF);
+    weather_places_ui_open(city_changed);
 }
 
 static void show_idle_timeout(lv_obj_t *value)
@@ -747,7 +660,6 @@ static void card_clicked(lv_event_t *event)
         tools_panel_open();
     } else if (action == 8) {
         make_panel_compact("系统设置");
-        city_dialog = NULL;
         lv_obj_t *list = lv_obj_create(panel);
         lv_obj_remove_style_all(list);
         lv_obj_set_pos(list, 24, 78);
@@ -782,7 +694,8 @@ static void card_clicked(lv_event_t *event)
         scope_value = setting_tile(list, "播放范围", scope_toggle);
         show_scope_value(scope_value);
         city_value = setting_tile(list, "天气城市", city_picker);
-        lv_label_set_text(city_value, media_settings_city()->name);
+        lv_obj_set_style_text_font(city_value, &ui_font_places, 0);
+        lv_label_set_text(city_value, weather_place_current()->name);
         lv_label_set_text(setting_tile(list, "USB读卡器", usb_storage_clicked), "点击进入");
         setting_tile(list, "生成图片/视频缩略图", thumbnail_tool_clicked);
         ui_transition_in(panel);
@@ -898,6 +811,7 @@ static void make_weather_strip(lv_obj_t *screen)
     lv_obj_add_event_cb(strip, weather_clicked, LV_EVENT_CLICKED, NULL);
 
     weather_city = label_at(strip, "", 0, 0, &ui_font_16, TEXT);
+    lv_obj_set_style_text_font(weather_city, &ui_font_places, 0);
     lv_obj_align(weather_city, LV_ALIGN_LEFT_MID, 16, 0);
     weather_temp = label_at(strip, "", 0, 0, &ui_font_24, 0x68cfb1);
     lv_obj_align(weather_temp, LV_ALIGN_LEFT_MID, 92, 0);
@@ -925,7 +839,7 @@ static void make_weather_strip(lv_obj_t *screen)
 static void update_weather_strip(void)
 {
     weather_summary_t summary;
-    lv_label_set_text(weather_city, media_settings_city()->name);
+    lv_label_set_text(weather_city, weather_place_current()->name);
     if (tools_ui_weather_summary(&summary)) {
         lv_label_set_text_fmt(weather_temp, "%d°", summary.temp);
         lv_label_set_text(weather_condition, summary.condition);

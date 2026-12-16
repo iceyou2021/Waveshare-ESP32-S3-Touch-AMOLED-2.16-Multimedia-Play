@@ -79,7 +79,6 @@ static void set_enabled(lv_obj_t *obj, bool enabled)
 static void destroy_assistant(void)
 {
     assistant_portal_close();
-    assistant_wifi_close();
     assistant_chat_message_t message;
     while (assistant_voice_next_message(&message)) {
         if (history) add_message(&message);
@@ -499,7 +498,6 @@ static void update_assistant(assistant_wifi_state_t wifi, assistant_voice_state_
 void assistant_ui_poll(void)
 {
     if (!page || leaving) return;
-    assistant_wifi_poll();
     if (closing) {
         if (!assistant_voice_busy()) assistant_ui_close();
         return;

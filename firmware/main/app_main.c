@@ -45,9 +45,12 @@
 #include "toy_ui.h"
 #include "display_control.h"
 #include "media_settings.h"
+#include "weather_places.h"
 #include "usb_storage_mode.h"
 #include "media_transfer.h"
 #include "assistant_ui.h"
+#include "assistant_wifi.h"
+#include "time_sync.h"
 #include "assistant_portal.h"
 #include "assistant_voice.h"
 #include "tools_ui.h"
@@ -591,11 +594,11 @@ static void poll_auto_screen_off(lv_display_t *display)
 // The PCF85063 keeps counting through a full power loss, so after any network
 // sync the system clock is pushed back into it and the next cold boot starts
 // accurate. The offset matches the rest of the firmware, which reports UTC+8.
-static void poll_rtc_writeback(void)
+static void poll_rtc_writeback(bool force)
 {
     static int64_t next;
     int64_t now = esp_timer_get_time();
-    if (now < next) return;
+    if (!force && now < next) return;
     next = now + 60000000;
     time_t system = time(NULL);
     if (system < 1735689600) return;
@@ -603,7 +606,7 @@ static void poll_rtc_writeback(void)
     time_t local = system + 8 * 3600;
     gmtime_r(&local, &parts);
     board_time_t rtc;
-    if (board_status_rtc_get(&rtc) && rtc.year == parts.tm_year + 1900 &&
+    if (!force && board_status_rtc_get(&rtc) && rtc.year == parts.tm_year + 1900 &&
         rtc.month == parts.tm_mon + 1 && rtc.day == parts.tm_mday &&
         rtc.hour == parts.tm_hour && rtc.minute == parts.tm_min)
         return;
@@ -1130,6 +1133,8 @@ static void run_firmware(void)
     ESP_LOGI(TAG, "reset reason=%d; prior USB mode stage=%d", (int)esp_reset_reason(),
              usb_storage_mode_previous_stage());
     media_settings_init();
+    const weather_city_t *legacy_city = media_settings_city();
+    weather_places_init(legacy_city->code, legacy_city->latitude, legacy_city->longitude);
     transfer_done = xSemaphoreCreateBinary();
     assert(transfer_done);
     ESP_ERROR_CHECK(bsp_i2c_init());
@@ -1220,7 +1225,16 @@ static void run_firmware(void)
     ESP_LOGI(TAG, "READY: j=JPG p=PNG m=MP3 w=WAV v=AVI u=pause s=home A=assistant; full command table in README.md");
     int64_t next_heartbeat = 0;
     bool direct_video = false;
+    int64_t next_wifi_open = 0;
     while (1) {
+        int64_t network_now = esp_timer_get_time();
+        if (assistant_wifi_state() == ASSISTANT_WIFI_OFF && network_now >= next_wifi_open) {
+            if (assistant_wifi_open() != ESP_OK)
+                next_wifi_open = network_now + 60000000;
+        }
+        assistant_wifi_poll();
+        time_sync_poll(assistant_wifi_state() == ASSISTANT_WIFI_CONNECTED);
+
         unsigned presses = atomic_exchange(&screen_key_presses, 0);
         while (presses--) {
             atomic_store(&last_activity_us, esp_timer_get_time());
@@ -1267,7 +1281,7 @@ static void run_firmware(void)
         if (!screen_off) home_ui_poll();
         if (!screen_off) clock_ui_poll();
         if (screen_aod) clock_aod_poll();
-        poll_rtc_writeback();
+        poll_rtc_writeback(time_sync_take_success());
         assistant_ui_poll();
         poll_charger();
         poll_battery_guard(display);
@@ -1421,7 +1435,7 @@ static void run_firmware(void)
                          media_settings_photo_interval(), media_settings_photo_sequential());
                 ESP_LOGI(TAG,"VIDEO_SETTINGS mode=%d", media_settings_video_mode());
                 ESP_LOGI(TAG,"SCREEN_SETTINGS screen_minutes=%d city=%s", media_settings_screen_minutes(),
-                         media_settings_city()->name);
+                         weather_place_current()->name);
                 ESP_LOGI(TAG,"IDLE_SETTINGS minutes=%d idle_ms=%lld", media_settings_idle_minutes(),
                          (long long)((esp_timer_get_time() - atomic_load(&last_activity_us)) / 1000));
                 ESP_LOGI(TAG,"DISPLAY brightness=%d",display_brightness_get());

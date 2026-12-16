@@ -1,8 +1,8 @@
 file(GLOB UI_FONT_SOURCES "fonts/ui_font_*.c")
 idf_component_register(SRCS "app_main.c" "home_ui.c" "usb_storage_mode.c" "ui_transition.c" "ui_nav.c" "board_status.c" "media_ui.c" "media_image.c"
     "media_video.c" "media_music_info.c" "media_music_seek.c" "media_settings.c" "media_transfer.c"
-    "assistant_ui.c" "assistant_scene.c" "assistant_wifi.c" "assistant_portal.c" "assistant_cloud.c" "assistant_voice.c" "assistant_mqtt.c"
-    "tools_ui.c" "ui_input.c" "clock_ui.c" "charge_ui.c" "reader_ui.c" "game_ui.c"
+    "assistant_ui.c" "assistant_scene.c" "assistant_wifi.c" "assistant_portal.c" "assistant_cloud.c" "assistant_voice.c" "assistant_mqtt.c" "time_sync.c"
+    "tools_ui.c" "ui_input.c" "clock_ui.c" "charge_ui.c" "reader_ui.c" "game_ui.c" "weather_places.c" "weather_places_ui.c"
     "files_ui.c" "recorder_ui.c" "toy_ui.c" "boot_anim.c"
     "wallpaper.c" "battery_ui.c" "file_server.c" "transfer_ui.c"
     ${UI_FONT_SOURCES} INCLUDE_DIRS "."

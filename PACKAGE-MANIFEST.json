@@ -7,20 +7,20 @@
       "sha256": "7a32c66dbe5b27fe7429674eb934e6c5e39c544271e0fa5ad6f582c7c0e940e7"
     },
     "00-先看我-发布包说明.md": {
-      "size": 1915,
-      "sha256": "7852134fdf386706093f6b690ba547c748d9c6bbd174f778fccb20f729a7538a"
+      "size": 1244,
+      "sha256": "065781a8bc6511ab6d871f1ca620e82dde8c935eee3aebdf733ab54a18dc3be9"
     },
     "CMakeLists.txt": {
       "size": 396,
       "sha256": "2d913ae678deab1325077d489cd8976a5b9f9d9cde8e64e09dd802619ea29cf5"
     },
     "README.md": {
-      "size": 8657,
-      "sha256": "f15d021c7cc45c462ee1ba538d39150cd2acebf22a31f1e5c5dc2123d2219c31"
+      "size": 8817,
+      "sha256": "4091d0520dce643345f0ec1c082eda60468709315331d897456930af06326555"
     },
     "RELEASE_NOTES.md": {
-      "size": 2189,
-      "sha256": "277b48e36f3e456d13fbf4e33522bc501360c1607413ccfe6b728d48571cda0f"
+      "size": 641,
+      "sha256": "f1bf059c2d28a38eb1d5968c79cdde5ff2939e26e71f75072d11a3acda2ca18b"
     },
     "config/sdkconfig.0.9.12": {
       "size": 109805,
@@ -31,8 +31,8 @@
       "sha256": "464c8f0761624ed4535e17fca174a7fd1df46a9aeb8fbf5a73613d590a6c2dfc"
     },
     "docs/CHANGELOG.md": {
-      "size": 72439,
-      "sha256": "3266e2100b2464b8fbaea22b944a6eac6860cb3ad1aef04665b6bee1480761e9"
+      "size": 72646,
+      "sha256": "da7cd58d15fe571af86f0bd6ed489ca91b4cb36329bb2c90fc1c000cc42864e8"
     },
     "docs/device-verify/battery.png": {
       "size": 12358,
@@ -131,24 +131,24 @@
       "sha256": "079000f003fb6240619e957a1c8b7a7278efca9aba78b12fef4758f0d7e559d2"
     },
     "docs/公开NVS清除镜像说明.md": {
-      "size": 1743,
-      "sha256": "1296161439852393744dc9b3b767b5d43825094f2668d9601cc3c2c651a84291"
+      "size": 860,
+      "sha256": "a3517aef28de5d141126fb044369319a689087eb387d3a563f8944767befa734"
     },
     "docs/改动列表.md": {
-      "size": 3619,
-      "sha256": "56ee5dc6984e53c69a74199e7d76938d31f0257a4bf3f74c2a8b6d166005c3fd"
+      "size": 2437,
+      "sha256": "3abdeca37708a4111616c22be3a9a96b5c72d28edd28d46a3db8346453f34526"
     },
     "docs/音乐与录音分离.md": {
       "size": 1999,
       "sha256": "0a7c77e6c73b06cfde782acfb46a5d7e6fdcd00184ba3045fad80ab44d8233f3"
     },
     "firmware/main/CMakeLists.txt": {
-      "size": 1665,
-      "sha256": "b47ee05d240f411fa38c0f57e713e5f757882d4f2c766e522a357c498d6f8e6e"
+      "size": 1700,
+      "sha256": "658e749790fbbd31c40e6044765388d7cf5fb81f72cee36ba7f1a7418eb2068a"
     },
     "firmware/main/app_main.c": {
-      "size": 70660,
-      "sha256": "8d73f3b60b47c72b2e25b4c7dcb2076049fa6b5168c0417d8f2ced92e8dbe8c8"
+      "size": 69891,
+      "sha256": "97ea185d55083dc47b4053a92616c6b307ef716cd4c55f0f74634d00dc7d8246"
     },
     "firmware/main/assets/companion/LICENSE": {
       "size": 11357,
@@ -211,8 +211,8 @@
       "sha256": "11dd95ab510688b91fd20ee7ae34ffd2eaccb927019cbc38427a428025641bde"
     },
     "firmware/main/assistant_cloud.c": {
-      "size": 8125,
-      "sha256": "3cd831a2246a49693fb66a1d30691236b9b948fb61df4e9134fabfc80df1515c"
+      "size": 7793,
+      "sha256": "20bf8e0463cb0bd98909a0357a63098f0cf3807c905bfe8c37c1ff38e914a638"
     },
     "firmware/main/assistant_cloud.h": {
       "size": 735,
@@ -243,8 +243,8 @@
       "sha256": "c42d9471b318d8766fb569dc491479715bd26979102e3c452329eb3a93acd9a9"
     },
     "firmware/main/assistant_ui.c": {
-      "size": 21960,
-      "sha256": "dd1bc143cbdfd8af4e84a8abbebc89d4e335f7f9be5efd4093ad0c9fb419efd1"
+      "size": 21363,
+      "sha256": "4ba6759626b7fe83ca1fe1fd15189a395f1e0f458960a8f22e09f7d16388d107"
     },
     "firmware/main/assistant_ui.h": {
       "size": 317,
@@ -259,8 +259,8 @@
       "sha256": "f8c478654626cb874558e56ff48e0fcae853490df7cb428b3ab1558bacbf4a6c"
     },
     "firmware/main/assistant_wifi.c": {
-      "size": 12691,
-      "sha256": "e46b675f24895f3927a76f91e9f005d647652d3470ed8e759156ce7ab47a5ec8"
+      "size": 12814,
+      "sha256": "09f91698f88a4ae0c3ecf8eec185614091cb9eba9cda83c4740b9a144185a7fa"
     },
     "firmware/main/assistant_wifi.h": {
       "size": 856,
@@ -415,8 +415,8 @@
       "sha256": "57f30f628d5495c9bd21b0d732fafa69956d23eff838eb6a634b14ecc2e403dc"
     },
     "firmware/main/home_ui.c": {
-      "size": 48845,
-      "sha256": "b7cab98388540581a11de3065106749358b460ca677be0841fb9349ef52812d7"
+      "size": 43783,
+      "sha256": "51fe4fe48e0949aa448dc9fe307acac735ce7ccb3e24f339cf9a80f6c0582c87"
     },
     "firmware/main/home_ui.h": {
       "size": 216,
@@ -451,12 +451,12 @@
       "sha256": "6dbec4c3fa26b5ce1c4c869ecb61546873e1b2fec60430fb37ec4240ef94580b"
     },
     "firmware/main/media_settings.c": {
-      "size": 17020,
-      "sha256": "b87ceec9325696aaa4ef17a93c6af5e7583ccd2e392c8fc12629b9b903537d75"
+      "size": 17025,
+      "sha256": "0d1f174991137450002d54a2ea84d1313b450c46052af7d6adc32fe342601331"
     },
     "firmware/main/media_settings.h": {
-      "size": 4403,
-      "sha256": "27d5911806e7befa2ad2474c1bf25e5e4be54a76cb5274d22f32ee0ac989c467"
+      "size": 4494,
+      "sha256": "4ea37fb7bdbdd6575d452c1d4bed137a5ba21cd1fa5b49e061b15be648c34125"
     },
     "firmware/main/media_transfer.c": {
       "size": 5105,
@@ -467,8 +467,8 @@
       "sha256": "5494b13f385f3df25e9c8d238e4a036e5cb3097e044e2db531f1e94b2fb8e601"
     },
     "firmware/main/media_ui.c": {
-      "size": 249179,
-      "sha256": "78531d3778de95f8e9c1ace185729594442b6a7e21075815fb68aca0a5135d98"
+      "size": 238670,
+      "sha256": "4aeca439979e49600bb9c04987f711cfcafa747f3edf66cedd25265f2268e372"
     },
     "firmware/main/media_ui.h": {
       "size": 2672,
@@ -499,8 +499,8 @@
       "sha256": "62dadcc4ac213fd8d3e3b296c08d34ba2ddc310a8e2d46297d2b73e5422e1beb"
     },
     "firmware/main/tools_ui.c": {
-      "size": 47338,
-      "sha256": "167dd41df245c22ce34b4b50b09a824e5b0fd75fedf026a5368fe9ea3ddbea64"
+      "size": 46582,
+      "sha256": "0ee15c8a6843924f918e877de341053c18f412481fe266b4614992b6edc1c3a3"
     },
     "firmware/main/tools_ui.h": {
       "size": 672,
@@ -31143,8 +31143,8 @@
       "sha256": "1a870324a42abc23b837517f230097e65b66bccdaa47b98660af6020b1b7f4fb"
     },
     "releases/0.9.22/amoled_media.bin": {
-      "size": 13054224,
-      "sha256": "08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401"
+      "size": 13343904,
+      "sha256": "184ca90d45d51b25321687d7ce0520424418b717c595168e3a0183d4ed54528f"
     },
     "releases/0.9.22/bootloader.bin": {
       "size": 22528,
@@ -31154,13 +31154,9 @@
       "size": 762,
       "sha256": "0a46a33f27f8888408c5c672681c0f28b95e716d71a3b23b2076559db0e3d3da"
     },
-    "releases/0.9.22/full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin": {
-      "size": 16777216,
-      "sha256": "5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d"
-    },
     "releases/0.9.22/manifest.json": {
-      "size": 1182,
-      "sha256": "97c9b1cdb26d841ab555a7606a2f083186d6761c7d5309cfd26c84a911575bc6"
+      "size": 1181,
+      "sha256": "df1c82f72fe6c7f2419d1342408c148185c33f3405dcabaff28a3850fd9edc9a"
     },
     "releases/0.9.22/ota_data_initial.bin": {
       "size": 8192,
@@ -31171,8 +31167,8 @@
       "sha256": "fee6160d3bdbec9e33b0e703b737a0afd6f0f98e7d48fcae2c4ba72929756bc0"
     },
     "releases/0.9.22/说明.txt": {
-      "size": 1041,
-      "sha256": "2c41e39653782a6e272e8e0c446881ce0daec554604360c86345d65140069532"
+      "size": 599,
+      "sha256": "1daffc5d779e69d1d971d5bbcf6e891473cec57c25cb02e0f8c4c67ecb33647b"
     },
     "sdkconfig.defaults": {
       "size": 1860,
@@ -31371,8 +31367,8 @@
       "sha256": "1e45f643dcb38cc6635d84734af671fdab22f7890b4d724a45e0019c13ed3d96"
     },
     "改动列表.md": {
-      "size": 3590,
-      "sha256": "aee46d9a1d40f953bd2e746926bf638fd6568341a61f444febaf97bcf4a2681f"
+      "size": 2437,
+      "sha256": "3abdeca37708a4111616c22be3a9a96b5c72d28edd28d46a3db8346453f34526"
     },
     "视频转换器/AMOLED-Media-Converter.exe": {
       "size": 56370265,
@@ -31401,6 +31397,58 @@
     "视频转换器/转换器说明.md": {
       "size": 2184,
       "sha256": "90664979d8c7b7279b47852384524c8d44943eb4fcade141832e12b7415d5d79"
+    },
+    "firmware/main/weather_places.c": {
+      "size": 3405,
+      "sha256": "bd836f46f229ddae4fb10ce62caad163f986eb007a49b9e10e196ae38e23afe3"
+    },
+    "firmware/main/weather_places_ui.h": {
+      "size": 104,
+      "sha256": "a2f078f8f95e318d4cf0563498e2d4f55cf40afe58629a1a0c6c4439ccb04f39"
+    },
+    "firmware/main/time_sync.h": {
+      "size": 140,
+      "sha256": "64802dfbb51ea817114f9c5b7df929f627c5ea88e8884866e3b31f27adc21d21"
+    },
+    "docs/天气地点说明.md": {
+      "size": 924,
+      "sha256": "98b659b01944cdd5909dc0ab47e2a929f2ff8100bdb1b4edecc401986d0cbb31"
+    },
+    "tools/build_public_flash.py": {
+      "size": 2929,
+      "sha256": "2d8e740343b503248f78d9b9b7fd03aa08f1c1097f9b97ac0b05de5959f286ed"
+    },
+    "firmware/main/weather_places_data.inc": {
+      "size": 161698,
+      "sha256": "f4944297f5db8c6c976fe41ea4da1aab4759ae14366cc5124451ac745032387f"
+    },
+    "firmware/main/time_sync.c": {
+      "size": 2201,
+      "sha256": "1fe7d79e942e65e7528b76d620d93765098c63e54ea4221873ffffab7b62ce89"
+    },
+    "data/weather_places.json": {
+      "size": 168269,
+      "sha256": "28030a14df75a94438ac5eced641f68b39d8b78b431c32223d98f24520afc84a"
+    },
+    "releases/0.9.22/full-flash-16MB-0.9.22-2026-12-16-nvs-erased.bin": {
+      "size": 16777216,
+      "sha256": "9339a901a69c62088f80356d43172c298493b4d9efceafaec0740e863db796fa"
+    },
+    "firmware/main/fonts/ui_font_places.c": {
+      "size": 907041,
+      "sha256": "c4e9834760c49738b42943cb50d5f668f52ad6f549685472fc21ef4caf16e981"
+    },
+    "tools/build_weather_places.py": {
+      "size": 4795,
+      "sha256": "cd130bd2f61c7ade345e75eb78b36217b68be3b9c969cfc3c6069da6b9aae0ee"
+    },
+    "firmware/main/weather_places.h": {
+      "size": 680,
+      "sha256": "85c97c3b2e06cbb0e396a84b18bdbbb17bc8c850d13a4703dbb169bef69bc2c0"
+    },
+    "firmware/main/weather_places_ui.c": {
+      "size": 10659,
+      "sha256": "101eaba6d26b58566cadf0a560b3719d3f701435c15833f3eec4263e20367013"
     }
   }
 }

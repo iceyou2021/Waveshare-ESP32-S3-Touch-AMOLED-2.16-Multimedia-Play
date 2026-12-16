@@ -10,7 +10,7 @@
 #include "esp_http_client.h"
 #include "esp_log.h"
 #include "esp_mac.h"
-#include "esp_netif_sntp.h"
+#include "time_sync.h"
 
 #define DISCOVERY_URL "https://api.tenclass.net/xiaozhi/ota/"
 #define BOARD_TYPE "waveshare-esp32-s3-touch-amoled-2.16"
@@ -65,15 +65,6 @@ static int post(const assistant_cloud_t *cloud, const char *url, const char *bod
     return status;
 }
 
-static bool sync_clock(void)
-{
-    if (time(NULL) >= 1735689600) return true;
-    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
-    if (esp_netif_sntp_init(&config) != ESP_OK) return false;
-    esp_netif_sntp_sync_wait(pdMS_TO_TICKS(7500));
-    esp_netif_sntp_deinit();
-    return time(NULL) >= 1735689600;
-}
 
 static const char *json_string(const cJSON *object, const char *key)
 {
@@ -120,7 +111,7 @@ static bool load_mqtt(assistant_mqtt_config_t *config, const cJSON *object)
 assistant_cloud_result_t assistant_cloud_discover(assistant_cloud_t *cloud, bool check_binding)
 {
     memset(cloud, 0, sizeof(*cloud));
-    if (!sync_clock()) return ASSISTANT_CLOUD_TIME_ERROR;
+    if (!time_sync_wait_valid()) return ASSISTANT_CLOUD_TIME_ERROR;
     uint8_t mac[6];
     if (esp_read_mac(mac, ESP_MAC_WIFI_STA) != ESP_OK) return ASSISTANT_CLOUD_HTTP_ERROR;
     snprintf(cloud->device_id, sizeof(cloud->device_id), "%02x:%02x:%02x:%02x:%02x:%02x",

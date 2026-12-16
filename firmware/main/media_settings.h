@@ -53,6 +53,7 @@ int media_settings_city_index(void);
 int media_settings_city_count(void);
 const char *media_settings_city_name(int index);
 void media_settings_set_city_index(int index);
+bool media_settings_city_coordinates(const char *code, float *latitude, float *longitude);
 // Full SD-card path of the image or AVI shown at power-on / power-off, chosen by
 // long-pressing it in the photo or video viewer. The on/off switch keeps the
 // choice but mutes it, so turning the animation off does not lose the file.

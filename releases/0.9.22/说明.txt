@@ -1,17 +1,14 @@
-AMOLED Media 0.9.22 · 当前交付固件
-==================================
-适用设备：微雪 ESP32-S3-Touch-AMOLED-2.16（ESP32-S3 / 16MB Flash / 8MB PSRAM）
-固件更新：2026-12-15
+AMOLED Media 0.9.22
+微雪 ESP32-S3-Touch-AMOLED-2.16 / 16MB Flash / 8MB PSRAM
+更新日期：2026-12-16
 构建环境：ESP-IDF 6.0.2
 
-只升级应用：.\flash.ps1 -Port COM6
-首次烧录/换板：.\flash.ps1 -Port COMx -Full
-当前应用固件 SHA-256：08075782bf109fab2028dc1ded72449d2d56beffd399f5148fbdc08b25bc3401
-镜像大小：13,054,224 字节
-完整镜像与校验值见 manifest.json。
+应用升级：.\flash.ps1 -Port COM6
+首次烧录：.\flash.ps1 -Port COMx -Full
 
-本次修正相册加载状态：移除“正在加载图片”提示；加载等待时保留滑动和返回；失败显示文件名，随后自动跳过。编译已通过，并已通过 COM6 写入应用分区、esptool 哈希校验后重启。未播放声音、未调整音量。
-
-公开 NVS 清除版整片镜像：full-flash-16MB-0.9.22-2026-12-12-nvs-erased.bin
-SHA-256：5b162a46091f4f415cc636a320086a48cebc94cf27f441a7220b90c4595b939d
-该镜像清除了 NVS；刷入后需要重新配网和绑定。原始带凭据整片备份仅保存在本地。
+应用 SHA-256：184ca90d45d51b25321687d7ce0520424418b717c595168e3a0183d4ed54528f
+应用大小：13343904 字节
+NVS 清除版：full-flash-16MB-0.9.22-2026-12-16-nvs-erased.bin
+整片 SHA-256：9339a901a69c62088f80356d43172c298493b4d9efceafaec0740e863db796fa
+整片镜像刷入后需重新配网和绑定小智。整片刷写覆盖全部 Flash。
+校验清单见 manifest.json。

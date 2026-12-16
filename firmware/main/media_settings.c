@@ -272,6 +272,18 @@ void media_settings_set_night_mode(bool enabled)
 
 const weather_city_t *media_settings_city(void) { return &cities[city_index]; }
 
+bool media_settings_city_coordinates(const char *code, float *latitude, float *longitude)
+{
+    for (unsigned i = 0; code && i < sizeof(cities) / sizeof(cities[0]); ++i) {
+        if (strcmp(code, cities[i].code) == 0) {
+            *latitude = cities[i].latitude;
+            *longitude = cities[i].longitude;
+            return true;
+        }
+    }
+    return false;
+}
+
 int media_settings_city_index(void) { return (int)city_index; }
 
 int media_settings_city_count(void) { return (int)(sizeof(cities) / sizeof(cities[0])); }

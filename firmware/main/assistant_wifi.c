@@ -23,7 +23,7 @@ static esp_netif_t *access_point;
 static atomic_uint ap_clients;
 static atomic_bool ap_has_lease;
 static bool initialized, driver_started, changing_network;
-static assistant_wifi_state_t state;
+static _Atomic assistant_wifi_state_t state;
 static credentials_t credentials;
 static char networks[MAX_NETWORKS][33];
 static unsigned network_count;
@@ -320,6 +320,8 @@ void assistant_wifi_poll(void)
         state = ASSISTANT_WIFI_FAILED;
         schedule_reconnect();
         ESP_LOGW(TAG, "Wi-Fi link lost, retry scheduled");
+    } else if (state == ASSISTANT_WIFI_IDLE && !access_point && credentials.ssid[0]) {
+        start_connection();
     } else if (state == ASSISTANT_WIFI_FAILED) {
         // Do not interfere with the setup hotspot; scanning and manual network
         // changes can no longer be pending once the state is FAILED.

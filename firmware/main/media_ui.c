@@ -1168,13 +1168,6 @@ static SemaphoreHandle_t photo_prefetch_lock;
 static char photo_prefetch_path[PATH_LENGTH];
 static volatile bool photo_prefetch_want;
 static volatile uint32_t photo_prefetch_gen;
-static atomic_uint photo_prefetch_done_gen;
-static char photo_load_pending[PATH_LENGTH];
-static uint32_t photo_load_gen;
-static lv_obj_t *photo_error_label;
-static int photo_error_next_index = -1;
-static int64_t photo_error_until_us;
-static unsigned photo_load_failures;
 
 static void photo_prefetch_task(void *arg)
 {
@@ -1195,29 +1188,20 @@ static void photo_prefetch_task(void *arg)
             snprintf(path, sizeof(path), "%s", photo_prefetch_path);
             gen = photo_prefetch_gen;
             xSemaphoreGive(photo_prefetch_lock);
-            if (!path[0] || photo_cache_contains(path)) {
-                if (path[0] && gen == photo_prefetch_gen) atomic_store(&photo_prefetch_done_gen, gen);
-                continue;
-            }
+            if (!path[0] || photo_cache_contains(path)) continue;
             media_image_t image;
             memset(&image, 0, sizeof(image));
-            esp_err_t result = media_image_load(path, &image);
-            if (result != ESP_OK) {
-                if (gen == photo_prefetch_gen) atomic_store(&photo_prefetch_done_gen, gen);
-                continue;
-            }
+            if (media_image_load(path, &image) != ESP_OK) continue;
             if (gen != photo_prefetch_gen) {
                 // The viewer moved on; keep the PSRAM for whatever it shows now.
                 media_image_free(&image);
                 continue;
             }
-            bool inserted = photo_cache_insert(path, &image, false) != NULL;
-            if (!inserted) media_image_free(&image);
+            if (!photo_cache_insert(path, &image, false)) media_image_free(&image);
             else {
                 const char *slash = strrchr(path, '/');
                 ESP_LOGI(TAG, "photo prefetched %s", slash ? slash + 1 : path);
             }
-            if (gen == photo_prefetch_gen) atomic_store(&photo_prefetch_done_gen, gen);
         }
     }
 }
@@ -1227,11 +1211,6 @@ static void photo_prefetch_task(void *arg)
 static void photo_prefetch_forget(void)
 {
     ++photo_prefetch_gen;
-    photo_load_pending[0] = 0;
-    photo_error_label = NULL;
-    photo_error_next_index = -1;
-    photo_error_until_us = 0;
-    photo_load_failures = 0;
     if (!photo_prefetch_lock) return;
     xSemaphoreTake(photo_prefetch_lock, portMAX_DELAY);
     photo_prefetch_want = false;
@@ -1271,9 +1250,6 @@ static void create_overlay(const char *title)
     atomic_store(&music_timing, false);
     if (audio_ready) audio_player_stop();
     if (overlay) lv_obj_delete(overlay);
-    photo_error_label = NULL;
-    photo_error_next_index = -1;
-    photo_error_until_us = 0;
     // No prefetch reset here: the swap that is about to draw this picture has
     // already asked for it, and cancelling in the middle of the fade-out threw
     // that decode away. Leaving the viewer (`close_media`) or switching to a
@@ -1505,9 +1481,6 @@ static void finish_exit(lv_anim_t *animation)
 static void back_clicked(lv_event_t *event)
 {
     if (media_leaving) return;
-    photo_error_next_index = -1;
-    photo_error_until_us = 0;
-    if (photo_load_pending[0]) photo_prefetch_forget();
     media_leaving = true;
     if (video_active) {
         media_video_quiesce();
@@ -3598,50 +3571,9 @@ static void photo_begin(int index);
 
 // A tap on the blank transition screen skips the pending file. The overlay
 // remains gesture-enabled so a slow or damaged image never traps the viewer.
-static void photo_pending_clicked(lv_event_t *event)
-{
-    (void)event;
-    if (media_leaving || current_kind != MEDIA_PHOTO) return;
-    if (photo_error_until_us) {
-        photo_error_until_us = esp_timer_get_time();
-        return;
-    }
-    int next = photo_pick_valid() ? photo_next_pick
-                                  : (media_settings_photo_sequential() ? neighbour(1)
-                                                                      : random_file(MEDIA_PHOTO));
-    if (next >= 0 && next != selected) {
-        photo_slide_from_right = true;
-        photo_prefetch_start(files[next].path);
-        show_photo(next);
-    }
-}
 
-static void photo_load_failure_show(const char *failed_name, esp_err_t error)
-{
-    photo_load_pending[0] = 0;
-    photo_next_pick = -1;
-    photo_error_next_index = -1;
-    ++photo_load_failures;
 
-    unsigned total = range_count(MEDIA_PHOTO);
-    if (total > 1 && photo_load_failures < total) {
-        photo_next_pick = photo_pick_next();
-        photo_error_next_index = photo_next_pick;
-    }
 
-    char message[PATH_LENGTH + 48];
-    snprintf(message, sizeof(message), "图片加载失败，正在跳过：\n%s",
-             failed_name ? failed_name : "未知文件");
-    photo_error_label = make_label(overlay, message, 174, 440);
-    lv_label_set_long_mode(photo_error_label, LV_LABEL_LONG_WRAP);
-    lv_obj_set_style_text_font(photo_error_label, &ui_font_20, 0);
-    lv_obj_set_style_text_color(photo_error_label, lv_color_hex(0xffb4a8), 0);
-    photo_error_until_us = esp_timer_get_time() + 1000000;
-    photo_next_us = photo_error_until_us;
-    ESP_LOGW(TAG, "image load failed; skipping %s (%s)",
-             failed_name ? failed_name : "unknown",
-             esp_err_to_name(error));
-}
 
 static void photo_swap_in_done(lv_anim_t *animation)
 {
@@ -3744,27 +3676,6 @@ static void show_photo(int index)
 
 static void photo_begin(int index)
 {
-    if (!photo_cache_contains(files[index].path)) {
-        if (photo_load_pending[0] && !strcmp(photo_load_pending, files[index].path)) return;
-        photo_effect_t wait_effect = photo_swap_effect;
-        range_from_index(index);
-        selected = index;
-        current_kind = MEDIA_PHOTO;
-        create_overlay(NULL);
-        photo_swap_effect = wait_effect;
-        lv_obj_set_style_bg_color(overlay, lv_color_hex(0x000000), 0);
-        lv_obj_add_flag(overlay, LV_OBJ_FLAG_CLICKABLE);
-        ui_input_attach(overlay);
-        lv_obj_add_event_cb(overlay, media_gesture, LV_EVENT_GESTURE, NULL);
-        lv_obj_add_event_cb(overlay, photo_pending_clicked, LV_EVENT_CLICKED, NULL);
-        icon_button(overlay, LV_SYMBOL_LEFT, 27, 16, 38, 0x252b33, 0xf0f3f8, back_clicked, 0);
-        label_at(overlay, "相册", 89, 16, &ui_font_24);
-        photo_next_pick = -1;
-        snprintf(photo_load_pending, sizeof(photo_load_pending), "%s", files[index].path);
-        photo_prefetch_start(photo_load_pending);
-        photo_load_gen = photo_prefetch_gen;
-        return;
-    }
     photo_effect_t reveal = photo_swap_effect;
     photo_swap_effect = PHOTO_EFFECT_CUT;
     bool entering = !overlay;
@@ -3811,11 +3722,12 @@ static void photo_begin(int index)
         }
     }
     if (image_result != ESP_OK) {
-        photo_load_failure_show(file_name(index), image_result);
-        if (entering || reveal != PHOTO_EFFECT_CUT) ui_transition_panel_in(overlay, NULL);
+        make_label(overlay, "无法打开图片，请检查文件格式、尺寸或存储卡", 180, 390);
+        player_heading(overlay, "相册", ACCENT_PHOTO, NULL);
+        ESP_LOGW(TAG, "image rejected: %s (%s)", file_name(index), esp_err_to_name(image_result));
+        if (entering) ui_transition_panel_in(overlay, NULL);
         return;
     }
-    photo_load_failures = 0;
     lv_image_header_t header = photo.descriptor.header;
     lv_obj_t *image = lv_image_create(overlay);
     lv_image_set_src(image, &photo.descriptor);
@@ -5224,21 +5136,6 @@ void media_ui_init(esp_codec_dev_handle_t output, bool card_ready)
 void media_ui_poll(void)
 {
     thumb_tool_update();
-    if (photo_load_pending[0]) {
-        int pending_index = -1;
-        for (unsigned i = 0; i < file_count; ++i)
-            if (!strcmp(files[i].path, photo_load_pending)) { pending_index = (int)i; break; }
-        if (pending_index < 0) {
-            char missing_name[PATH_LENGTH];
-            snprintf(missing_name, sizeof(missing_name), "%s", path_basename(photo_load_pending));
-            photo_load_failure_show(missing_name, ESP_ERR_NOT_FOUND);
-        } else if (photo_cache_contains(photo_load_pending)) {
-            photo_load_pending[0] = 0;
-            photo_begin(pending_index);
-        } else if (atomic_load(&photo_prefetch_done_gen) == photo_load_gen) {
-            photo_load_failure_show(file_name(pending_index), ESP_FAIL);
-        }
-    }
     // Publish the completed snapshot on the UI thread. Preserve paths added
     // while scanning (for example, a recording saved during startup).
     if (atomic_load(&scan_state) == 2) {
@@ -5300,16 +5197,6 @@ void media_ui_poll(void)
     if (pending_kind) media_ui_show(pending_kind);
     // Keep the selected item fixed while waiting for explicit confirmation.
     if (delete_dialog) return;
-    if (photo_error_until_us) {
-        if (esp_timer_get_time() < photo_error_until_us) return;
-        int next = photo_error_next_index;
-        photo_error_until_us = 0;
-        photo_error_next_index = -1;
-        photo_error_label = NULL;
-        if (next >= 0 && (unsigned)next < file_count && next != selected) show_photo(next);
-        else back_clicked(NULL);
-        return;
-    }
     if(overlay && current_kind==MEDIA_PHOTO && photo_controls) {
         int64_t now=esp_timer_get_time();
         lv_indev_t *input=lv_indev_get_next(NULL);
@@ -5324,7 +5211,7 @@ void media_ui_poll(void)
         // change would delete it mid-choice. Freeze the slideshow while it is up.
         if(anim_menu) photo_next_us=now+photo_delay_us();
         // Same for a zoomed picture: it is being examined, not browsed.
-        if(auto_play && !photo_load_pending[0] && photo_zoom <= 1.0f && !photo_paused && !anim_menu && !photo_swapping && !pressed && !photo_chrome_visible() && now>=photo_next_us) {
+        if(auto_play && photo_zoom <= 1.0f && !photo_paused && !anim_menu && !photo_swapping && !pressed && !photo_chrome_visible() && now>=photo_next_us) {
             int next = photo_pick_valid() ? photo_next_pick
                                           : (media_settings_photo_sequential() ? neighbour(1)
                                                                               : random_file(MEDIA_PHOTO));
